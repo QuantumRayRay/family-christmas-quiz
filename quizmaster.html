@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quizmaster – The Family Christmas Quiz</title>
+<title>Quizmaster – Raymond’s Family Christmas Quiz 2027</title>
 <meta name="theme-color" content="#7a1f2e"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Yeseva+One&display=swap">
@@ -31,7 +31,7 @@ input:focus,textarea:focus{border-color:var(--gold);outline:0}
 .lights .b{animation:tw 2.4s infinite alternate}.lights .b:nth-of-type(2n){animation-delay:1.2s}
 @keyframes tw{from{opacity:.55}to{opacity:1}}
 /* dingbats */
-.ding{background:#fff;border:2px solid var(--line);border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 clamp(28px,10vw,46px)/1.15 "Arial Black",Arial,sans-serif;letter-spacing:.02em;color:#1b1b1b;margin:10px 0 14px;overflow:hidden}
+.ding{background:#fff;border:2px solid var(--line);border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 clamp(28px,10vw,42px)/1.15 "Arial Black",Arial,sans-serif;letter-spacing:.02em;color:#1b1b1b;margin:10px 0 14px;overflow:hidden}
 .ding hr{width:62%;border:0;border-top:7px solid #1b1b1b;margin:8px 0}
 .ding.top{justify-content:flex-start;padding-top:6px}
 .ding.small{font-size:clamp(19px,6vw,27px);text-align:center;padding:0 18px;line-height:1.5}
@@ -189,13 +189,14 @@ const views = {
     }
     return h; },
 
-  teams: () => `<h2>Teams and jokes</h2>${S.teams.length ? '' : '<p class="card">No teams yet. Share the player link from the Rounds tab.</p>'}${S.teams.map(t => `<div class="card"><div class="rhd"><h3>${esc(t.name)}</h3><span class="pill">Code ${esc(t.code)}</span></div><p class="mute">${esc(t.players || 'No player names given')}</p>
-    <p><span class="pill open">Team name +2</span> ${t.jokePoint ? '<span class="pill open">Joke +1</span>' : ''} ${t.adjTotal ? `<span class="pill done">Adjustments ${sgn(t.adjTotal)}</span>` : ''}</p>
+  teams: () => `<h2>Teams and bonuses</h2>${S.teams.length ? `<p class="card">${S.settings.bestName ? `Best team name: <b>${esc(T(S.settings.bestName)?.name)}</b>, +2 points. Pick another team to change it.` : '<b>Pick the best team name.</b> Only that team gets the 2 bonus points.'}</p>` : ''}${S.teams.length ? '' : '<p class="card">No teams yet. Share the player link from the Rounds tab.</p>'}${S.teams.map(t => `<div class="card"><div class="rhd"><h3>${esc(t.name)}</h3><span class="pill">Code ${esc(t.code)}</span></div><p class="mute">${esc(t.players || 'No player names given')}</p>
+    <p>${t.bonus ? '<span class="pill open">Best team name +2</span>' : ''} ${t.jokePoint ? '<span class="pill open">Joke +1</span>' : ''} ${t.adjTotal ? `<span class="pill done">Adjustments ${sgn(t.adjTotal)}</span>` : ''}</p>
+    <p><button class="btn ${t.bonus ? 'alt' : 'gold'} wide" data-bn="${t.id}">${t.bonus ? 'Take back the name points' : 'Best team name: +2'}</button></p>
     ${t.joke ? `<div class="key" style="background:#f7edd4"><b>Joke</b><br>${esc(t.joke)}</div><div class="row"><button class="btn ${t.jokeStatus === 'approved' ? 'green' : 'alt'}" data-j="approved" data-t="${t.id}">${t.jokeStatus === 'approved' ? 'Approved, +1' : 'I laughed: +1'}</button><button class="btn ${t.jokeStatus === 'rejected' ? '' : 'alt'}" data-j="rejected" data-t="${t.id}">${t.jokeStatus === 'rejected' ? 'No point' : 'Not this time'}</button></div>` : `<p class="mute">No joke sent.${t.jokeStatus === 'approved' ? '' : ' Told you one in person?'}</p><button class="btn alt" data-j="${t.jokeStatus === 'approved' ? 'pending' : 'approved'}" data-t="${t.id}">${t.jokeStatus === 'approved' ? 'Take back +1' : 'Give joke point'}</button>`}
     ${t.adjustments.map(a => `<p class="mute" style="margin:6px 0"><b>${sgn(a.points)}</b> at ${when(a.at)}: ${esc(a.reason)}</p>`).join('')}
     <div class="row" style="margin-top:12px"><button class="btn alt" data-ad="${t.id}">Adjust score</button><button class="btn alt" data-del="${t.id}">Remove team</button></div></div>`).join('')}`,
 
-  scores: () => `<h2>Scores</h2><p class="mute">Green = you approved it. Amber = provisional.</p><div class="card tw"><table><thead><tr><th>Team</th><th>Total</th>${S.rounds.map(r => `<th>R${r.id}</th>`).join('')}<th>Name</th><th>Joke</th><th>Adj.</th></tr></thead><tbody>${S.order.map(id => { const t = T(id); return `<tr><td>${t.rank}. ${esc(t.name)}</td><td class="tot">${t.total}</td>${S.rounds.map(r => { const x = t.rounds[r.id]; return `<td class="${!x.has ? '' : x.approved ? 'ok' : 'p'}">${x.has ? x.score : '–'}</td>`; }).join('')}<td>2</td><td>${t.jokeStatus === 'pending' ? '?' : t.jokePoint}</td><td>${sgn(t.adjTotal)}</td></tr>`; }).join('')}</tbody></table></div>
+  scores: () => `<h2>Scores</h2><p class="mute">Green = you approved it. Amber = provisional.</p><div class="card tw"><table><thead><tr><th>Team</th><th>Total</th>${S.rounds.map(r => `<th>R${r.id}</th>`).join('')}<th>Name</th><th>Joke</th><th>Adj.</th></tr></thead><tbody>${S.order.map(id => { const t = T(id); return `<tr><td>${t.rank}. ${esc(t.name)}</td><td class="tot">${t.total}</td>${S.rounds.map(r => { const x = t.rounds[r.id]; return `<td class="${!x.has ? '' : x.approved ? 'ok' : 'p'}">${x.has ? x.score : '–'}</td>`; }).join('')}<td>${t.bonus}</td><td>${t.jokeStatus === 'pending' ? '?' : t.jokePoint}</td><td>${sgn(t.adjTotal)}</td></tr>`; }).join('')}</tbody></table></div>
     <div class="row"><button class="btn" id="csv">Download results (CSV)</button></div>`,
 
   finish: () => { const p = S.settings.published, live = p && JSON.stringify(p.board.map(b => [b.name, b.total, b.rank])) !== JSON.stringify(S.order.map(id => [T(id).name, T(id).total, T(id).rank]));
@@ -217,7 +218,7 @@ function setButtons() {
 const wire = {
   rounds() {
     $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(site); toast('Link copied'); } catch { toast('Press and hold the link to copy it'); } };
-    if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: 'The Family Christmas Quiz', text: 'Join our family Christmas quiz!', url: site }).catch(() => {});
+    if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: 'Raymond’s Family Christmas Quiz 2027', text: 'Join our family Christmas quiz!', url: site }).catch(() => {});
     setButtons();
     $$('[data-mk]').forEach(b => b.onclick = () => { mr = +b.dataset.mk; tab = 'marking'; draw(true); scrollTo(0, 0); });
     $$('[data-rv]').forEach(b => b.onclick = () => { const r = +b.dataset.rv, on = !R(r).revealed; if (!on) return act('reveal', { round: r, on }); ask(`<h3>Reveal round ${r} answers?</h3><p>Every team will see the correct answers on their phones.</p>`, 'Reveal', () => act('reveal', { round: r, on }, 'Answers revealed'), 'gold'); });
@@ -232,6 +233,7 @@ const wire = {
     $$('[data-m]').forEach(b => b.onclick = () => act('mark', { team: b.dataset.t, part: b.dataset.p, points: +b.dataset.m }));
   },
   teams() {
+    $$('[data-bn]').forEach(b => b.onclick = () => { const t = T(b.dataset.bn); act('bestName', { team: t.bonus ? null : t.id }, t.bonus ? 'Name points taken back' : `2 points to ${t.name}`); });
     $$('[data-j]').forEach(b => b.onclick = () => act('judgeJoke', { team: b.dataset.t, status: b.dataset.j }));
     $$('[data-ad]').forEach(b => b.onclick = () => { const t = T(b.dataset.ad); ask(`<h3>Adjust ${esc(t.name)}</h3><label for="ap">Points to add or take away</label><input id="ap" placeholder="e.g. 1 or -2" required><label for="ar">Reason (kept in the log)</label><input id="ar" maxlength="200" required>`, 'Save', async m => { const n = Number($('#ap', m).value.replace('−', '-')); if (!n) return 'Enter a number such as 1 or -2.'; return act('adjust', { team: t.id, points: n, reason: $('#ar', m).value }, 'Score adjusted'); }); });
     $$('[data-del]').forEach(b => b.onclick = () => { const t = T(b.dataset.del); ask(`<h3>Remove ${esc(t.name)}?</h3><p>This deletes the team and all of its answers. It cannot be undone.</p>`, 'Remove team', () => act('deleteTeam', { team: t.id }, 'Team removed')); });
@@ -250,8 +252,8 @@ const wire = {
 };
 function csv() {
   const c = v => { let s = String(v ?? ''); if (typeof v !== 'number' && /^[=+\-@\t]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-  const rows = [['RESULTS'], ['Rank', 'Team', 'Players', ...K.rounds.map(r => `R${r.id} ${r.title}`), 'Team name bonus', 'Joke bonus', 'Adjustments', 'Total', 'Tie-break guess', 'Tie-break difference'],
-    ...S.order.map(id => { const t = T(id); return [t.rank, t.name, t.players, ...K.rounds.map(r => t.rounds[r.id].score), 2, t.jokePoint, t.adjTotal, t.total, t.guessRaw, t.diff ?? '']; }),
+  const rows = [['RESULTS'], ['Rank', 'Team', 'Players', ...K.rounds.map(r => `R${r.id} ${r.title}`), 'Best team name bonus', 'Joke bonus', 'Adjustments', 'Total', 'Tie-break guess', 'Tie-break difference'],
+    ...S.order.map(id => { const t = T(id); return [t.rank, t.name, t.players, ...K.rounds.map(r => t.rounds[r.id].score), t.bonus, t.jokePoint, t.adjTotal, t.total, t.guessRaw, t.diff ?? '']; }),
     [], ['ANSWERS'], ['Team', 'Round', 'Question', 'Part', 'Correct answer', 'Team answer', 'Points', 'Marked by', 'Round approved'],
     ...S.order.flatMap(id => { const t = T(id); return Object.values(K.parts).filter(p => t.rounds[p.r].has).map(p => { const x = t.rounds[p.r].parts[p.id]; return [t.name, p.r, K.rounds[p.r - 1].qs.find(q => q.id === p.q).q, p.label, p.a, x.v, x.points, x.status === 'review' ? 'awaiting decision' : x.status === 'manual' ? 'quizmaster' : 'automatic', t.rounds[p.r].approved ? 'yes' : 'no']; }); }),
     [], ['ADJUSTMENTS'], ['Team', 'Points', 'Reason', 'Time'], ...S.teams.flatMap(t => t.adjustments.map(a => [t.name, a.points, a.reason, a.at]))];
