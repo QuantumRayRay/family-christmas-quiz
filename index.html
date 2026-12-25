@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Family Christmas Quiz</title>
+<meta name="theme-color" content="#0f3d2e"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='12' fill='%237a1f2e'/><rect x='12' y='2' width='8' height='6' rx='1' fill='%23c9a24a'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Yeseva+One&display=swap">
+<style>
+:root{--green:#0f3d2e;--deep:#0a2a20;--burg:#7a1f2e;--cream:#fbf4e4;--paper:#fffaf0;--gold:#c9a24a;--ink:#23201b;--mute:#6b6355;--line:#e3d7bb;--ok:#1f6b45;--warn:#9a5b00}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--green);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:.5em 0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--burg);color:#fff;font-weight:700}
+.btn.wide{width:100%}.btn.alt{background:transparent;color:var(--burg);border:2px solid var(--burg)}.btn.gold{background:var(--gold);color:#2a1e00}.btn.green{background:var(--ok)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{font-weight:700;display:block;margin:14px 0 6px}
+input,textarea,select{width:100%;min-height:52px;padding:12px 14px;font-size:18px;background:#fff;border:2px solid var(--line);border-radius:12px}
+input:focus,textarea:focus{border-color:var(--gold);outline:0}
+.card{background:var(--paper);border-radius:18px;padding:18px;margin:0 0 16px}
+.mute{color:var(--mute);font-size:15px}
+.err{color:#a3142a;font-weight:700;min-height:1.4em;margin:8px 0}
+.pill{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:#ece2c9;color:#4a4231;white-space:nowrap}
+.pill.open{background:#d5eadb;color:#0f5030}.pill.warn{background:#ffe3b0;color:#6b3d00}.pill.bad{background:#f6d5d5;color:#7a1f2e}.pill.done{background:#dfe8f5;color:#1f3f6b}
+.lights{display:block;width:100%;height:34px}
+.lights .b{animation:tw 2.4s infinite alternate}.lights .b:nth-of-type(2n){animation-delay:1.2s}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+/* dingbats */
+.ding{background:#fff;border:2px solid var(--line);border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 clamp(28px,10vw,46px)/1.15 "Arial Black",Arial,sans-serif;letter-spacing:.02em;color:#1b1b1b;margin:10px 0 14px;overflow:hidden}
+.ding hr{width:62%;border:0;border-top:7px solid #1b1b1b;margin:8px 0}
+.ding.top{justify-content:flex-start;padding-top:6px}
+.ding.small{font-size:clamp(19px,6vw,27px);text-align:center;padding:0 18px;line-height:1.5}
+.ding .splitrow{display:flex;width:86%;justify-content:space-between}
+.ding.down{line-height:1.02;font-size:40px}
+.modal{position:fixed;inset:0;background:#0a2a20e0;display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .card{max-width:440px;width:100%;margin:0;max-height:90vh;overflow:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+main{max-width:620px;margin:0 auto;padding:0 14px 120px}
+.hero{color:var(--cream);text-align:center;padding:14px 8px 20px}
+.hero h1{font-size:clamp(40px,12vw,60px)}
+.hero p{color:#e6dcc0}
+.tree{width:120px;display:block;margin:0 auto 6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--cream);padding:4px 2px 10px}
+.bar b{font:400 21px/1.2 "Yeseva One",Georgia,serif;overflow-wrap:anywhere}
+.bar button{background:transparent;border:1.5px solid #c9a24a99;color:var(--cream);border-radius:10px;min-height:44px;padding:6px 14px;font-weight:700;flex:none}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:14px}
+nav button{position:relative;aspect-ratio:1;border-radius:50%;border:2px solid #ffffff30;background:var(--deep);color:#b9c9bf;font:400 18px "Yeseva One",Georgia,serif;padding:0;min-width:0}
+nav button.open{background:var(--burg);color:#fff;border-color:var(--gold)}
+nav button.closed{background:#29594a;color:#fff}
+nav button.sel{box-shadow:0 0 0 3px var(--gold)}
+nav button i{position:absolute;right:-3px;bottom:-3px;background:var(--gold);color:#2a1e00;border-radius:50%;width:18px;height:18px;font:800 12px/18px sans-serif}
+.rh{color:var(--cream);margin:4px 2px 14px}.rh h2{font-size:32px;margin:6px 0}.rh p{color:#e6dcc0;margin:0}
+.q h3{font:700 19px/1.4 "Nunito Sans",system-ui,sans-serif;margin:0 0 12px;text-wrap:wrap}
+.q .n{color:var(--burg);font:400 17px "Yeseva One",Georgia,serif;display:block;margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;font-weight:700}
+.opt::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b7a987}
+.opt[aria-checked=true]{background:#f7e3e0;border-color:var(--burg)}
+.opt[aria-checked=true]::before{border:7px solid var(--burg)}
+.opt:disabled{color:inherit;opacity:1}
+.q label{font-size:15px;margin:10px 0 4px}
+.ans{margin-top:12px;padding:12px 14px;border-radius:12px;background:#e6f1e4}
+.now{background:var(--gold);color:#2a1e00;font-weight:800;border-radius:12px;padding:12px 16px;margin-bottom:14px;text-align:center}
+.q.playing{box-shadow:0 0 0 4px var(--gold)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--gold);z-index:5}
+footer div{max-width:592px;margin:0 auto;display:flex;align-items:center;gap:12px;color:var(--cream)}
+footer span{flex:1;font-size:15px;line-height:1.3}
+footer .btn{flex:none;min-width:150px}
+.podium{list-style:none;padding:0;margin:0}
+.podium li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:19px}
+.podium li b{flex:1;overflow-wrap:anywhere}.podium .r{font:400 22px "Yeseva One",serif;width:36px;color:var(--burg)}
+.winner{background:var(--burg);color:var(--cream);text-align:center;padding:26px 18px}
+.winner h2{font-size:clamp(34px,10vw,50px);margin:6px 0;overflow-wrap:anywhere}
+.code{font:800 30px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.14em;background:#f1e6cb;border-radius:12px;padding:10px;text-align:center}
+.off{background:#ffe3b0;color:#5a3300;font-weight:700;text-align:center;padding:10px;position:sticky;top:0;z-index:6}
+</style></head><body>
+<div id="off" class="off" role="status" hidden>No connection. Your answers are kept on this phone and will send when you're back.</div>
+<svg class="lights" viewBox="0 0 400 34" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 4Q40 26 90 6T190 6T290 6T410 6" fill="none" stroke="#0a2a20" stroke-width="2"/><g id="bulbs"></g></svg>
+<main id="app"><p style="color:#fbf4e4;text-align:center;padding:60px 0">Loading the quiz…</p></main>
+<script>
+// Public address of the quiz server. No passwords or answers live in this repository.
+window.QUIZ_API = 'https://wdsfnmsygxmoahljgsrj.supabase.co/functions/v1/quiz';
+window.quizCall = async function (action, data) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+  let r, j;
+  try {
+    r = await fetch(window.QUIZ_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...data }), signal: c.signal });
+    j = await r.json();
+  } catch (e) { const x = new Error('No connection. Please try again.'); x.offline = true; throw x; }
+  finally { clearTimeout(t); }
+  if (!r.ok) { const x = new Error(j.error || 'Something went wrong.'); x.status = r.status; x.offline = r.status >= 500; throw x; }
+  return j;
+};
+window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+window.ding = a => {
+  if (a.small) return `<div class="ding small">${esc(a.small)}</div>`;
+  if (a.down) return `<div class="ding down">${[...a.down].map(c => `<span>${esc(c)}</span>`).join('')}</div>`;
+  if (a.top) return `<div class="ding top">${esc(a.top)}</div>`;
+  if (a.split) return `<div class="ding"><div class="splitrow">${a.split.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`;
+  return `<div class="ding"${a.color ? ` style="color:${esc(a.color)}"` : ''}>${a.rows.map(r => r === '-' ? '<hr>' : `<span>${esc(r)}</span>`).join('')}</div>`;
+};
+</script><script>
+{
+const $ = (s, e = document) => e.querySelector(s), app = $('#app');
+$('#bulbs').innerHTML = Array.from({ length: 16 }, (_, i) => `<ellipse class="b" cx="${12 + i * 25}" cy="${19 + Math.sin(i * 1.55) * 4}" rx="4.5" ry="7" fill="${['#c9a24a', '#b5394c', '#fbf4e4', '#5fa77e'][i % 4]}"/>`).join('');
+const store = { get(k) { try { return JSON.parse(localStorage.getItem('fcq.' + k)); } catch { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem('fcq.' + k) : localStorage.setItem('fcq.' + k, JSON.stringify(v)); } catch {} } };
+let token = store.get('token'), dirty = store.get('dirty') || {}, S = null, sel = null, sig = '', busy = false, timer = null, saving = false, seenOpen = new Set(), firstLoad = true, justSubmitted = false, showBoard = true;
+
+const round = id => S.rounds[id - 1];
+const val = (r, k) => dirty[r]?.[k] ?? round(r).answers?.[k] ?? '';
+const setOff = on => { $('#off').hidden = !on; };
+
+async function poll() {
+  try {
+    const before = JSON.stringify(dirty);
+    const n = await quizCall('state', token ? { token } : {});
+    setOff(false);
+    // A save that finished while this was loading would make this reply out of date
+    if (before !== JSON.stringify(dirty) && S) return;
+    S = n; if (!S.published) showBoard = true;
+    if (S.team) {
+      for (const id of Object.keys(dirty)) if (round(id).status !== 'open') { delete dirty[id]; store.set('dirty', dirty); }
+      const opened = S.rounds.filter(r => r.status === 'open' && !seenOpen.has(r.id));
+      S.rounds.forEach(r => r.status === 'open' ? seenOpen.add(r.id) : seenOpen.delete(r.id));
+      if (opened.length && (firstLoad || !sel || round(sel).status !== 'open')) { sel = opened[0].id; if (!firstLoad) scrollTo(0, 0); }
+      firstLoad = false;
+      if (Object.keys(dirty).length) flush();
+    }
+    draw();
+  } catch (e) {
+    if (e.status === 401) { token = null; dirty = {}; store.set('token', null); store.set('dirty', null); sig = ''; S = null; sel = null; firstLoad = true; seenOpen.clear(); poll(); }
+    else { setOff(true); if (!S) app.innerHTML = '<div class="hero"><h1>The Family Christmas Quiz</h1><p>Trying to connect…</p></div>'; }
+  }
+}
+function draw() {
+  if (!S.team) { if (sig !== 'join') { sig = 'join'; join(); } return; }
+  const s = JSON.stringify([sel, showBoard, S.published, S.now, S.team, S.rounds.map(r => [r.status, r.revealed, !!r.submitted, r.points])]);
+  if (s !== sig) { sig = s; main(); } else syncInputs();
+  foot();
+}
+function syncInputs() { // pick up answers typed on a teammate's phone without disturbing the box in use
+  if (!sel) return;
+  app.querySelectorAll('[data-k]').forEach(e => {
+    const v = val(sel, e.dataset.k);
+    if (e.tagName === 'INPUT') { if (e !== document.activeElement && e.value !== v) e.value = v; }
+    else e.setAttribute('aria-checked', String(e.dataset.v === v));
+  });
+}
+const tree = `<svg class="tree" viewBox="0 0 120 130" aria-hidden="true"><path d="M60 14 88 52H76l22 30H82l24 30H14l24-30H22l22-30H32Z" fill="#2c7a57"/><rect x="52" y="112" width="16" height="14" fill="#7b5230"/><path d="m60 2 3.6 7.6 8.4 1-6.200 5.700 1.600 8.200L60 20.500l-7.400 4 1.600-8.200L48 10.600l8.400-1Z" fill="#c9a24a"/><g fill="#fbf4e4"><circle cx="60" cy="42" r="3.500"/><circle cx="46" cy="98" r="3.500"/><circle cx="78" cy="72" r="3.500"/></g><g fill="#d9586a"><circle cx="48" cy="64" r="4"/><circle cx="72" cy="98" r="4"/></g></svg>`;
+
+function join(re) {
+  app.innerHTML = `<div class="hero">${tree}<h1>The Family Christmas Quiz</h1><p>Eight rounds. One set of bragging rights.</p></div>
+  <form class="card" id="f" autocomplete="off">
+    <h2 style="font-size:27px">${re ? 'Rejoin your team' : 'Join the quiz'}</h2>
+    <label for="name">Team name</label><input id="name" maxlength="40" required placeholder="e.g. Sprout Supremacy">
+    ${re ? `<label for="code">Team code</label><input id="code" maxlength="8" required autocapitalize="characters" placeholder="6 letters and numbers"><p class="mute">Your code is under "My team" on any teammate's phone. The quizmaster can also look it up.</p>`
+      : `<label for="players">Players <span class="mute">(optional)</span></label><input id="players" maxlength="300" placeholder="e.g. Nana, Sam, Priya"><p class="mute">A team name earns you 2 bonus points straight away.</p>`}
+    <p class="err" role="alert"></p>
+    <button class="btn wide">${re ? 'Rejoin' : 'Register our team'}</button>
+    <button type="button" class="btn alt wide" id="sw" style="margin-top:10px">${re ? 'Register a new team instead' : 'Rejoin my team'}</button>
+  </form>`;
+  $('#sw').onclick = () => join(!re);
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); if (busy) return; busy = true;
+    const b = $('#f .btn'); b.disabled = true; $('.err').textContent = '';
+    try {
+      const r = await quizCall(re ? 'rejoin' : 'register', re ? { name: $('#name').value, code: $('#code').value } : { name: $('#name').value, players: $('#players').value });
+      token = r.token; store.set('token', token); dirty = {}; store.set('dirty', null); sig = '';
+      await poll();
+      if (!re && S?.team) modal(`<h2>You're in, ${esc(S.team.name)}!</h2><p>Your team is registered and has <b>2 bonus points</b> already.</p><p>Your team code is</p><p class="code">${esc(S.team.code)}</p><p class="mute">Use it with your team name to join from another phone, or to get back in if something goes wrong.</p><button class="btn wide" data-x>Let's play</button>`);
+    } catch (x) { const el = $('.err'); if (el) el.textContent = x.message; b.disabled = false; }
+    busy = false;
+  };
+}
+function modal(html) {
+  const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+  m.innerHTML = `<div class="card">${html}</div>`; document.body.append(m);
+  m.onclick = e => { if (e.target === m || e.target.closest('[data-x]')) m.remove(); };
+  $('button', m)?.focus(); return m;
+}
+function teamModal() {
+  const t = S.team, done = t.jokeStatus === 'approved' || t.jokeStatus === 'rejected';
+  const m = modal(`<h2>${esc(t.name)}</h2>${t.players ? `<p>${esc(t.players)}</p>` : ''}<p>Team code</p><p class="code">${esc(t.code)}</p>
+  <h3 style="font-size:22px;margin-top:20px">Joke bonus</h3>
+  <p>${{ none: 'Make the quizmaster laugh out loud and win 1 bonus point.', pending: 'Your joke is with the quizmaster. You can still improve it.', approved: 'The quizmaster laughed. +1 bonus point!', rejected: 'Tough crowd. No bonus point this time.' }[t.jokeStatus]}</p>
+  ${done ? `<p class="mute">${esc(t.joke)}</p>` : `<label for="jk">Your best joke</label><textarea id="jk" rows="4" maxlength="600">${esc(t.joke)}</textarea><p class="err" role="alert"></p><button class="btn gold wide" id="sj">Send joke</button>`}
+  <button class="btn alt wide" data-x style="margin-top:10px">Close</button>`);
+  const b = $('#sj', m); if (b) b.onclick = async () => {
+    b.disabled = true;
+    try { await quizCall('joke', { token, joke: $('#jk', m).value }); m.remove(); await poll(); modal('<h2>Joke sent</h2><p>The quizmaster will judge it. Good luck!</p><button class="btn wide" data-x>OK</button>'); }
+    catch (x) { $('.err', m).textContent = x.message; b.disabled = false; }
+  };
+}
+function main() {
+  if (S.published && showBoard) return board();
+  const open = S.rounds.filter(r => r.status === 'open');
+  app.innerHTML = `<div class="bar"><b>${esc(S.team.name)}</b><button id="me">My team</button></div>
+  <nav aria-label="Rounds">${S.rounds.map(r => `<button data-r="${r.id}" class="${r.status}${sel === r.id ? ' sel' : ''}" aria-label="Round ${r.id}, ${esc(r.title)}, ${r.status}${r.submitted ? ', submitted' : ''}">${r.id}${r.submitted ? '<i>✓</i>' : ''}</button>`).join('')}</nav>
+  ${S.published ? '<button class="btn gold wide" id="bd" style="margin-bottom:14px">See the final leaderboard</button>' : ''}
+  <div id="v"></div>`;
+  $('#me').onclick = teamModal;
+  if ($('#bd')) $('#bd').onclick = () => { showBoard = true; draw(); };
+  app.querySelectorAll('nav button').forEach(b => b.onclick = () => { sel = +b.dataset.r; draw(); scrollTo(0, 0); });
+  const v = $('#v');
+  if (!sel) {
+    v.innerHTML = `<div class="card"><h2 style="font-size:28px">Welcome to the quiz!</h2><p>The quizmaster opens each round when everyone is ready. It will appear here by itself.</p>
+    <p><b>How it works</b></p><ul style="padding-left:20px;margin:0"><li>Tap or type your answers. They save as you go.</li><li>Press <b>Submit answers</b> when your team is happy.</li><li>You can change your mind until the round closes.</li><li>A wrong guess costs nothing, so always guess.</li><li>No searching online. Santa is watching.</li></ul></div>
+    <div class="card"><h3 style="font-size:23px">Win a bonus point</h3><p>Send the quizmaster a joke that makes them laugh.</p><button class="btn gold wide" id="j2">Tell a joke</button></div>
+    <div class="card"><h3 style="font-size:23px">Tonight's rounds</h3>${S.rounds.map(r => `<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${r.id}.</b> ${esc(r.title)} <span class="mute">${r.max} points</span></div>`).join('')}</div>`;
+    $('#j2').onclick = teamModal; return;
+  }
+  const r = round(sel);
+  const pill = { open: '<span class="pill open">Open now</span>', closed: `<span class="pill">Closed</span>`, upcoming: '<span class="pill">Coming up</span>' }[r.status];
+  let h = `<div class="rh">${pill} ${r.submitted ? '<span class="pill done">Submitted ✓</span>' : ''}<h2>Round ${r.id}: ${esc(r.title)}</h2><p>${esc(r.blurb || 'This round has not opened yet.')}</p></div>`;
+  if (r.status === 'upcoming') h += `<div class="card"><p>Hold tight. The questions appear here as soon as the quizmaster opens the round.</p>${open.length ? `<button class="btn wide" data-go="${open[0].id}">Go to Round ${open[0].id}</button>` : ''}</div>`;
+  if (r.status === 'closed') {
+    const got = r.points && Object.values(r.points).reduce((a, b) => a + b, 0);
+    h += `<div class="card">${r.points ? `<p style="font-size:21px;margin:0"><b>You scored ${got} out of ${r.max}</b></p>` : `<p style="margin:0">${r.revealed ? 'Here are the answers. Your score appears once the quizmaster approves it.' : 'This round is closed. The quizmaster will reveal the answers.'}</p>`}${open.length ? `<button class="btn wide" style="margin-top:12px" data-go="${open[0].id}">Go to Round ${open[0].id}</button>` : ''}</div>`;
+  }
+  if (r.qs) {
+    const lock = r.status !== 'open' ? 'disabled' : '';
+    if (r.id === 2 && r.status === 'open') h += `<div class="now" role="status">${S.now ? `♪ Now playing: Song ${S.now}` : 'Listen for the first song'}</div>`;
+    h += r.qs.map((q, i) => {
+      const pt = k => r.points && k in r.points ? (r.points[k] ? ` <span class="pill open">+${r.points[k]}</span>` : ' <span class="pill bad">0</span>') : '';
+      let b;
+      if (q.t === 'mc') b = `<div role="radiogroup" aria-label="Question ${i + 1}">${q.o.map(o => `<button type="button" class="opt" role="radio" data-k="${q.id}" data-v="${esc(o)}" aria-checked="${val(r.id, q.id) === o}" ${lock}>${esc(o)}</button>`).join('')}</div>`;
+      else if (q.t === 'music') b = ['Song title', 'Artist', 'Year released'].map((l, n) => `<label for="i${q.parts[n]}">${l}${pt(q.parts[n])}</label><input id="i${q.parts[n]}" data-k="${q.parts[n]}" maxlength="120" value="${esc(val(r.id, q.parts[n]))}" ${n === 2 ? 'inputmode="numeric" placeholder="e.g. 1984"' : ''} autocomplete="off" autocorrect="off" spellcheck="false" ${lock}>`).join('');
+      else b = `<input id="i${q.id}" data-k="${q.id}" aria-label="Your answer to question ${i + 1}" placeholder="${lock ? 'No answer' : 'Your answer'}" maxlength="120" value="${esc(val(r.id, q.id))}" ${q.t === 'num' || q.t === 'tie' ? 'inputmode="decimal"' : ''} autocomplete="off" autocorrect="off" spellcheck="false" ${lock}>`;
+      return `<section class="card q${r.id === 2 && S.now === i + 1 && !lock ? ' playing' : ''}"><h3><span class="n">${q.t === 'tie' ? 'Tie-breaker' : q.t === 'music' ? 'Song ' + (i + 1) : `Question ${i + 1} of ${r.qs.filter(x => x.t !== 'tie').length}`}${q.t !== 'music' ? pt(q.id) : ''}</span>${q.t === 'music' ? 'Name that tune' : esc(q.q.replace(/^TIE-BREAKER: /, ''))}</h3>${q.art ? ding(q.art) : ''}${b}${q.t === 'tie' ? '<p class="mute">Worth no points. If teams finish level, the closest number wins, whether it is too high or too low.</p>' : ''}${q.a ? `<div class="ans"><b>${esc(q.a)}</b><br><span class="mute">${esc(q.x)}</span></div>` : ''}</section>`;
+    }).join('');
+  }
+  v.innerHTML = h;
+  v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { sel = +b.dataset.go; draw(); scrollTo(0, 0); });
+  v.querySelectorAll('.opt').forEach(b => b.onclick = () => { change(b.dataset.k, b.dataset.v); syncInputs(); });
+  v.querySelectorAll('input').forEach(i => i.oninput = () => change(i.dataset.k, i.value));
+}
+function foot() {
+  let f = $('footer'); const r = sel && S.team && !(S.published && showBoard) && round(sel);
+  if (!r || r.status !== 'open') { f?.remove(); return; }
+  if (!f) { f = document.createElement('footer'); f.innerHTML = '<div><span role="status"></span><button class="btn"></button></div>'; document.body.append(f); $('button', f).onclick = submit; }
+  const keys = r.qs.flatMap(q => q.parts), n = keys.filter(k => String(val(sel, k)).trim()).length, d = dirty[sel];
+  $('span', f).innerHTML = `<b>${n} of ${keys.length} filled in</b><br>${d ? 'Saving…' : r.submitted ? 'Submitted. You can still make changes.' : n ? 'Saved, not submitted yet' : 'Answers save as you go'}`;
+  const b = $('button', f); b.textContent = busy ? 'Sending…' : r.submitted ? 'Submit again' : 'Submit answers'; b.disabled = busy; b.className = 'btn' + (r.submitted ? ' green' : ' gold');
+}
+function change(k, v) {
+  (dirty[sel] ??= {})[k] = v; store.set('dirty', dirty); foot();
+  clearTimeout(timer); timer = setTimeout(flush, 700);
+}
+async function send(id, submit) {
+  const sent = { ...(dirty[id] || {}) };
+  await quizCall('save', { token, round: +id, answers: sent, submit });
+  const r = round(id); r.answers = { ...r.answers, ...sent };
+  if (submit) r.submitted = new Date().toISOString();
+  if (dirty[id]) { for (const k in sent) if (dirty[id][k] === sent[k]) delete dirty[id][k]; if (!Object.keys(dirty[id]).length) delete dirty[id]; }
+  store.set('dirty', dirty); setOff(false);
+}
+async function flush() {
+  if (saving || busy || !token) return; saving = true;
+  for (const id of Object.keys(dirty)) try { await send(id, false); } catch (e) { if (e.offline) { setOff(true); break; } if (e.status === 423) { delete dirty[id]; store.set('dirty', dirty); } else break; }
+  saving = false; if (S?.team) foot();
+}
+async function submit() {
+  if (busy) return; const id = sel; busy = true; foot(); clearTimeout(timer);
+  for (let i = 0; saving && i < 150; i++) await new Promise(r => setTimeout(r, 100));
+  let err;
+  try { await send(id, true); } catch (e) { err = e; }
+  busy = false;
+  if (err) { if (err.offline) setOff(true); modal(`<h2>Not submitted yet</h2><p>${esc(err.status === 423 ? 'This round has just closed. Any answers already saved will still be marked.' : err.message + ' Your answers are safe on this phone.')}</p><button class="btn wide" data-x>OK</button>`); if (err.status === 423) { delete dirty[id]; store.set('dirty', dirty); poll(); } }
+  else modal(`<h2>Answers in!</h2><p>Round ${id} has been submitted. You can still make changes until the quizmaster closes the round.</p><button class="btn wide" data-x>Great</button>`);
+  draw();
+}
+function board() {
+  const b = S.published.board, win = b.filter(t => t.rank === 1);
+  app.innerHTML = `<div class="hero">${tree}<h1>Final results</h1></div><div class="card winner"><p style="margin:0">${win.length > 1 ? 'Joint champions' : 'Christmas Quiz Champions'}</p><h2>${win.map(t => esc(t.name)).join(' & ')}</h2><p style="margin:0">${win[0]?.total ?? 0} points</p></div>
+  <div class="card"><ol class="podium">${b.map(t => `<li><span class="r">${t.rank}</span><b>${esc(t.name)}</b><span>${t.total}</span></li>`).join('')}</ol>${S.published.overridden ? '<p class="mute">Final order set by the quizmaster.</p>' : ''}</div>
+  <button class="btn gold wide" id="bk">Look back at the rounds</button><p style="color:#e6dcc0;text-align:center;margin-top:20px">Merry Christmas, everyone!</p>`;
+  $('#bk').onclick = () => { showBoard = false; draw(); scrollTo(0, 0); };
+}
+let running = false;
+const loop = async () => { if (running) return; running = true; if (!document.hidden) await poll(); running = false; };
+loop(); setInterval(loop, 4000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); else flush(); });
+addEventListener('online', loop);
+}
+</script>
+</body></html>

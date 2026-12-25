@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizmaster – The Family Christmas Quiz</title>
+<meta name="theme-color" content="#7a1f2e"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Yeseva+One&display=swap">
+<style>
+:root{--green:#0f3d2e;--deep:#0a2a20;--burg:#7a1f2e;--cream:#fbf4e4;--paper:#fffaf0;--gold:#c9a24a;--ink:#23201b;--mute:#6b6355;--line:#e3d7bb;--ok:#1f6b45;--warn:#9a5b00}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--green);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:.5em 0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border:0;border-radius:12px;background:var(--burg);color:#fff;font-weight:700}
+.btn.wide{width:100%}.btn.alt{background:transparent;color:var(--burg);border:2px solid var(--burg)}.btn.gold{background:var(--gold);color:#2a1e00}.btn.green{background:var(--ok)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{font-weight:700;display:block;margin:14px 0 6px}
+input,textarea,select{width:100%;min-height:52px;padding:12px 14px;font-size:18px;background:#fff;border:2px solid var(--line);border-radius:12px}
+input:focus,textarea:focus{border-color:var(--gold);outline:0}
+.card{background:var(--paper);border-radius:18px;padding:18px;margin:0 0 16px}
+.mute{color:var(--mute);font-size:15px}
+.err{color:#a3142a;font-weight:700;min-height:1.4em;margin:8px 0}
+.pill{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:#ece2c9;color:#4a4231;white-space:nowrap}
+.pill.open{background:#d5eadb;color:#0f5030}.pill.warn{background:#ffe3b0;color:#6b3d00}.pill.bad{background:#f6d5d5;color:#7a1f2e}.pill.done{background:#dfe8f5;color:#1f3f6b}
+.lights{display:block;width:100%;height:34px}
+.lights .b{animation:tw 2.4s infinite alternate}.lights .b:nth-of-type(2n){animation-delay:1.2s}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+/* dingbats */
+.ding{background:#fff;border:2px solid var(--line);border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 clamp(28px,10vw,46px)/1.15 "Arial Black",Arial,sans-serif;letter-spacing:.02em;color:#1b1b1b;margin:10px 0 14px;overflow:hidden}
+.ding hr{width:62%;border:0;border-top:7px solid #1b1b1b;margin:8px 0}
+.ding.top{justify-content:flex-start;padding-top:6px}
+.ding.small{font-size:clamp(19px,6vw,27px);text-align:center;padding:0 18px;line-height:1.5}
+.ding .splitrow{display:flex;width:86%;justify-content:space-between}
+.ding.down{line-height:1.02;font-size:40px}
+.modal{position:fixed;inset:0;background:#0a2a20e0;display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal .card{max-width:440px;width:100%;margin:0;max-height:90vh;overflow:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+body{background:var(--cream)}
+header{background:var(--burg);color:var(--cream);padding:12px 16px;position:sticky;top:0;z-index:10}
+header .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header h1{font-size:23px;flex:1}
+header button{background:transparent;border:1.5px solid #ffffff70;border-radius:10px;color:#fff;min-height:44px;padding:6px 14px;font-weight:700}
+.tabs{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding-top:10px}
+.tabs button{border:0;background:transparent;padding:6px 2px;font-size:15px;color:#f3dcd0;border-radius:8px}
+.tabs button[aria-current=true]{background:var(--cream);color:var(--burg)}
+main{max-width:1080px;margin:0 auto;padding:16px 14px 80px}
+.card{border:1px solid var(--line)}
+h2{font-size:28px;margin:4px 0 12px}h3{font-size:21px}
+.btn{min-height:46px;padding:8px 16px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.rgrid .card{margin:0}
+.rhd{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.pick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:14px}
+.pick button{min-height:46px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800;padding:0;position:relative}
+.pick button[aria-current=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.pick i{position:absolute;top:-7px;right:-5px;background:#b35c00;color:#fff;border-radius:99px;font:800 12px/20px sans-serif;min-width:20px;padding:0 5px}
+.key{background:#e6f1e4;border-radius:10px;padding:10px 12px;margin:8px 0}
+.a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.a.rev{background:#fff1d6;margin:0 -10px;padding:10px}
+.a .v{font-weight:700;overflow-wrap:anywhere}
+.a .bt{display:flex;gap:6px}
+.a .bt button{width:48px;height:46px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:18px;padding:0}
+.a .bt .y.on{background:var(--ok);border-color:var(--ok);color:#fff}.a .bt .n.on{background:#a3142a;border-color:#a3142a;color:#fff}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:14px;color:var(--mute)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--paper);white-space:normal;min-width:128px;font-weight:700;overflow-wrap:break-word}
+.pill{flex:none}
+td.tot{font-weight:800;font-size:19px}td.p{background:#fff1d6}td.ok{background:#e6f1e4}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;max-width:92vw;text-align:center}
+.link{word-break:break-all;background:#f1e6cb;padding:10px 12px;border-radius:10px;font-weight:700}
+.song{display:grid;grid-template-columns:1fr;gap:10px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 12px}.sw input{width:24px;min-height:24px;height:24px}
+@media(max-width:560px){.tabs button{font-size:13px}.a{grid-template-columns:minmax(0,1fr) auto}}
+</style></head><body>
+<div id="app"><main style="max-width:460px"><div class="card" style="margin-top:12vh"><h2>Quizmaster</h2><p>Sign in to run the quiz. Players should use the main quiz link instead.</p>
+<form id="login"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><p class="err" role="alert"></p><button class="btn wide">Sign in</button></form></div></main></div>
+<script>
+// Public address of the quiz server. No passwords or answers live in this repository.
+window.QUIZ_API = 'https://wdsfnmsygxmoahljgsrj.supabase.co/functions/v1/quiz';
+window.quizCall = async function (action, data) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+  let r, j;
+  try {
+    r = await fetch(window.QUIZ_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...data }), signal: c.signal });
+    j = await r.json();
+  } catch (e) { const x = new Error('No connection. Please try again.'); x.offline = true; throw x; }
+  finally { clearTimeout(t); }
+  if (!r.ok) { const x = new Error(j.error || 'Something went wrong.'); x.status = r.status; x.offline = r.status >= 500; throw x; }
+  return j;
+};
+window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+window.ding = a => {
+  if (a.small) return `<div class="ding small">${esc(a.small)}</div>`;
+  if (a.down) return `<div class="ding down">${[...a.down].map(c => `<span>${esc(c)}</span>`).join('')}</div>`;
+  if (a.top) return `<div class="ding top">${esc(a.top)}</div>`;
+  if (a.split) return `<div class="ding"><div class="splitrow">${a.split.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`;
+  return `<div class="ding"${a.color ? ` style="color:${esc(a.color)}"` : ''}>${a.rows.map(r => r === '-' ? '<hr>' : `<span>${esc(r)}</span>`).join('')}</div>`;
+};
+</script><script>
+{
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const ss = { get() { try { return sessionStorage.getItem('fcq.host') || localStorage.getItem('fcq.host'); } catch { return null; } }, set(v) { try { v ? localStorage.setItem('fcq.host', v) : localStorage.removeItem('fcq.host'); } catch {} } };
+let token = ss.get(), S = null, K = null, tab = 'rounds', mr = 1, only = false, sig = '', busy = false, epoch = 0;
+const site = new URL('./', location.href).href;
+const sgn = n => (n > 0 ? '+' : '') + n;
+const when = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+function toast(m) { $('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.append(d); setTimeout(() => d.remove(), 4500); }
+function out() { token = null; ss.set(null); location.reload(); }
+async function act(action, data = {}, msg) {
+  if (busy) return false; busy = true; epoch++;
+  try { const r = await quizCall(action, { token, ...data }); if (r.teams) { S = r; } draw(true); if (r.message || msg) toast(r.message || msg); return true; }
+  catch (e) { if (e.status === 401) out(); toast(e.message); return false; } finally { busy = false; }
+}
+function ask(html, yes, fn, cls = '') {
+  const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+  m.innerHTML = `<form class="card">${html}<p class="err" role="alert"></p><div class="row"><button type="button" class="btn alt" data-x>Cancel</button><button class="btn ${cls}">${yes}</button></div></form>`;
+  document.body.append(m); $('[data-x]', m).onclick = () => m.remove(); ($('input,select', m) || $('[data-x]', m)).focus();
+  $('form', m).onsubmit = async e => { e.preventDefault(); const r = await fn(m); if (typeof r === 'string') $('.err', m).textContent = r; else if (r !== false) m.remove(); };
+}
+$('#login').onsubmit = async e => {
+  e.preventDefault(); const b = $('#login button'); b.disabled = true;
+  try { token = (await quizCall('login', { password: $('#pw').value.trim() })).token; ss.set(token); start(); }
+  catch (x) { $('.err').textContent = x.message; b.disabled = false; }
+};
+async function start() {
+  try { [K, S] = await Promise.all([quizCall('hostKey', { token }), quizCall('hostState', { token })]); }
+  catch (e) { if (e.status === 401) { token = null; ss.set(null); } else toast(e.message); return; }
+  $('#app').innerHTML = `<header><div class="in"><h1>Quizmaster</h1><button id="so">Sign out</button></div><div class="tabs">${[['rounds', 'Rounds'], ['music', 'Music'], ['marking', 'Marking'], ['teams', 'Teams'], ['scores', 'Scores'], ['finish', 'Finish']].map(([k, l]) => `<button data-t="${k}">${l}</button>`).join('')}</div></header><main id="m"></main>`;
+  $('#so').onclick = async () => { try { await quizCall('logout', { token }); } catch {} out(); };
+  $$('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(true); scrollTo(0, 0); });
+  draw(true);
+  setInterval(async () => {
+    if (document.hidden || busy) return; const e = epoch;
+    try { const r = await quizCall('hostState', { token }); if (e === epoch && !busy) { S = r; draw(); } } catch (x) { if (x.status === 401) out(); }
+  }, 5000);
+}
+function draw(force) {
+  const s = JSON.stringify([S, tab, mr, only]);
+  if (!force && (s === sig || document.activeElement?.matches('#m input,#m select,#m textarea'))) return;
+  sig = s;
+  $$('.tabs button').forEach(b => b.setAttribute('aria-current', String(b.dataset.t === tab)));
+  $('#m').innerHTML = views[tab](); wire[tab]?.();
+}
+const R = id => S.rounds[id - 1], T = id => S.teams.find(t => t.id === id);
+const stats = id => ({ sub: S.teams.filter(t => t.rounds[id].submitted).length, rev: S.teams.reduce((a, t) => a + t.rounds[id].review, 0), un: S.teams.filter(t => t.rounds[id].has && !t.rounds[id].approved).length });
+
+const views = {
+  rounds: () => `<div class="card"><h3>Link for players</h3><p class="link">${esc(site)}</p><div class="row"><button class="btn" id="cp">Copy link</button>${navigator.share ? '<button class="btn alt" id="sh">Share</button>' : ''}</div></div>
+  <h2>Rounds</h2><div class="rgrid">${S.rounds.map(r => { const k = K.rounds[r.id - 1], s = stats(r.id), wait = S.teams.filter(t => !t.rounds[r.id].submitted).map(t => t.name);
+    return `<div class="card"><div class="rhd"><h3>${r.id}. ${esc(k.title)}</h3><span class="pill ${r.status === 'open' ? 'open' : ''}">${{ upcoming: 'Not opened', open: 'Open', closed: 'Closed' }[r.status]}</span></div>
+    <p class="mute">${r.status === 'upcoming' ? `${k.max} points` : `<b>${s.sub} of ${S.teams.length}</b> teams submitted${wait.length ? `<br>Waiting for: ${esc(wait.join(', '))}` : ''}`}${r.status === 'closed' && s.rev ? `<br><b style="color:var(--warn)">${s.rev} to decide</b>` : ''}</p>
+    <div class="row">${r.status === 'upcoming' ? `<button class="btn green" data-set="open" data-r="${r.id}">Open round</button>` : ''}${r.status === 'open' ? `<button class="btn" data-set="closed" data-r="${r.id}">Close round</button>` : ''}
+    ${r.status === 'closed' ? `<button class="btn" data-mk="${r.id}">Mark it</button><button class="btn ${r.revealed ? 'alt' : 'gold'}" data-rv="${r.id}">${r.revealed ? 'Hide answers' : 'Reveal answers'}</button><button class="btn alt" data-set="open" data-r="${r.id}">Reopen</button>` : ''}</div></div>`; }).join('')}</div>`,
+
+  music: () => { const n = S.settings.now, r = R(2), k = K.rounds[1];
+    return `<h2>Music round</h2><div class="card"><ol style="margin:0;padding-left:20px"><li>Open Round 2 on the Rounds tab.</li><li>Tap <b>Play this song</b>. YouTube opens in a new tab and players see "Now playing: Song ${n || 1}".</li><li>Play 30 to 45 seconds, then come back here for the next one.</li></ol><p class="mute" style="margin-bottom:0">Keep your screen out of sight, because YouTube shows the title. An advert may play first, so load each song before you turn the sound up. Round 2 is <b>${r.status === 'upcoming' ? 'not open yet' : r.status}</b>.</p></div>
+    ${k.qs.map((q, i) => `<div class="card" ${n === i + 1 ? 'style="border:3px solid var(--gold)"' : ''}><div class="rhd"><h3>Song ${i + 1}: ${esc(q.title)}</h3>${n === i + 1 ? '<span class="pill warn">Playing</span>' : ''}</div><p>${esc(q.artist)}, <b>${q.year}</b><br><span class="mute">${esc(q.x)}</span></p>
+    <div class="row"><a class="btn green" style="text-decoration:none" target="_blank" rel="noopener" data-np="${i + 1}" href="https://www.youtube.com/watch?v=${q.yt}">Play this song</a><a class="btn alt" style="text-decoration:none" target="_blank" rel="noopener" data-np="${i + 1}" href="https://open.spotify.com/search/${encodeURIComponent(q.title.replace(/ \(.*/, '') + ' ' + q.artist.split(' featuring')[0])}">Spotify</a></div>
+    <p style="margin-bottom:0"><a style="color:var(--burg)" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q.title + ' ' + q.artist + ' official')}">Link not working? Search YouTube</a></p></div>`).join('')}
+    <button class="btn alt wide" id="np0">Clear "Now playing"</button>`; },
+
+  marking: () => { const r = R(mr), k = K.rounds[mr - 1], s = stats(mr);
+    let h = `<h2>Marking</h2><div class="pick">${S.rounds.map(x => { const c = x.status === 'closed' ? stats(x.id).rev : 0; return `<button data-mr="${x.id}" aria-current="${x.id === mr}" aria-label="Round ${x.id}">${x.id}${c ? `<i>${c}</i>` : ''}</button>`; }).join('')}</div>
+    <h3>Round ${mr}: ${esc(k.title)}</h3>`;
+    if (r.status !== 'closed') h += `<p class="card" style="margin-top:12px">${r.status === 'open' ? 'This round is still open, so answers can change. Close it to start marking.' : 'This round has not been opened. The answer key is below.'}${r.status === 'open' ? `<br><button class="btn" style="margin-top:10px" data-set="closed" data-r="${mr}">Close round ${mr}</button>` : ''}</p>`;
+    else h += `<div class="card" style="margin-top:12px"><p style="margin-top:0">${s.rev ? `<b>${s.rev} answer${s.rev > 1 ? 's need' : ' needs'} your decision</b> (highlighted). ` : 'Every answer has a mark. '}${s.un ? `${s.un} team score${s.un > 1 ? 's' : ''} not approved yet.` : 'All scores approved.'}</p>
+      ${S.teams.filter(t => t.rounds[mr].has).map(t => { const x = t.rounds[mr]; return `<div class="a"><span><b>${esc(t.name)}</b> ${x.score}/${k.max} ${x.approved ? '<span class="pill open">Approved</span>' : x.review ? `<span class="pill warn">${x.review} to decide</span>` : '<span class="pill">Not approved</span>'}</span><button class="btn ${x.approved ? 'alt' : 'green'}" data-ap="${t.id}" data-on="${x.approved ? 0 : 1}" ${x.review ? 'disabled' : ''}>${x.approved ? 'Undo' : 'Approve'}</button></div>`; }).join('') || '<p class="mute">No team answered this round.</p>'}
+      ${s.un > 1 ? '<button class="btn green wide" style="margin-top:12px" id="aa">Approve all decided scores</button>' : ''}</div>
+      <label class="sw"><input type="checkbox" id="only" ${only ? 'checked' : ''}> Only show answers I need to decide</label>`;
+    for (const q of k.qs) {
+      const blocks = q.parts.map(p => { const P = K.parts[p];
+        const rows = S.teams.filter(t => t.rounds[mr].has).map(t => ({ t, x: t.rounds[mr].parts[p] })).filter(o => !only || o.x.status === 'review' || r.status !== 'closed');
+        if (only && r.status === 'closed' && !rows.length) return null;
+        return `<div class="key"><b>${P.label ? P.label + ': ' : ''}${esc(P.a)}</b>${P.alt.length ? `<br><span class="mute">Also accept: ${esc(P.alt.join(', '))}</span>` : ''}</div>` + rows.map(({ t, x }) => `<div class="a ${x.status === 'review' && r.status === 'closed' ? 'rev' : ''}"><span><span class="mute">${esc(t.name)}</span><br><span class="v">${x.v ? esc(x.v) : '<i class="mute">No answer</i>'}</span> ${P.p ? { auto: '<span class="pill">Auto</span>', review: '<span class="pill warn">Decide</span>', manual: '<span class="pill done">Your mark</span>' }[x.status] : ''}</span>
+          ${P.p && r.status === 'closed' ? `<span class="bt"><button class="y ${x.status !== 'review' && x.points === 1 ? 'on' : ''}" data-m="1" data-p="${p}" data-t="${t.id}" aria-label="Correct">✓</button><button class="${x.points === 0.5 ? 'y on' : ''}" data-m="0.5" data-p="${p}" data-t="${t.id}" aria-label="Half a point">½</button><button class="n ${x.status !== 'review' && x.points === 0 ? 'on' : ''}" data-m="0" data-p="${p}" data-t="${t.id}" aria-label="Wrong">✗</button></span>` : ''}</div>`).join(''); }).filter(b => b !== null);
+      if (!blocks.length) continue;
+      h += `<div class="card"><p class="mute" style="margin:0">${q.t === 'tie' ? 'Tie-breaker, 0 points' : `Question ${q.id} · ${{ mc: 'multiple choice', text: 'typed', num: 'number', music: 'title, artist, year' }[q.t]} · ${q.parts.length} point${q.parts.length > 1 ? 's' : ''}`}</p><b style="font-size:18px">${esc(q.q)}</b>${q.o ? `<p class="mute">${esc(q.o.join(' / '))}</p>` : ''}${q.art ? ding(q.art) : ''}<p class="mute" style="margin:4px 0">${esc(q.x)}</p>${blocks.join('')}</div>`;
+    }
+    return h; },
+
+  teams: () => `<h2>Teams and jokes</h2>${S.teams.length ? '' : '<p class="card">No teams yet. Share the player link from the Rounds tab.</p>'}${S.teams.map(t => `<div class="card"><div class="rhd"><h3>${esc(t.name)}</h3><span class="pill">Code ${esc(t.code)}</span></div><p class="mute">${esc(t.players || 'No player names given')}</p>
+    <p><span class="pill open">Team name +2</span> ${t.jokePoint ? '<span class="pill open">Joke +1</span>' : ''} ${t.adjTotal ? `<span class="pill done">Adjustments ${sgn(t.adjTotal)}</span>` : ''}</p>
+    ${t.joke ? `<div class="key" style="background:#f7edd4"><b>Joke</b><br>${esc(t.joke)}</div><div class="row"><button class="btn ${t.jokeStatus === 'approved' ? 'green' : 'alt'}" data-j="approved" data-t="${t.id}">${t.jokeStatus === 'approved' ? 'Approved, +1' : 'I laughed: +1'}</button><button class="btn ${t.jokeStatus === 'rejected' ? '' : 'alt'}" data-j="rejected" data-t="${t.id}">${t.jokeStatus === 'rejected' ? 'No point' : 'Not this time'}</button></div>` : `<p class="mute">No joke sent.${t.jokeStatus === 'approved' ? '' : ' Told you one in person?'}</p><button class="btn alt" data-j="${t.jokeStatus === 'approved' ? 'pending' : 'approved'}" data-t="${t.id}">${t.jokeStatus === 'approved' ? 'Take back +1' : 'Give joke point'}</button>`}
+    ${t.adjustments.map(a => `<p class="mute" style="margin:6px 0"><b>${sgn(a.points)}</b> at ${when(a.at)}: ${esc(a.reason)}</p>`).join('')}
+    <div class="row" style="margin-top:12px"><button class="btn alt" data-ad="${t.id}">Adjust score</button><button class="btn alt" data-del="${t.id}">Remove team</button></div></div>`).join('')}`,
+
+  scores: () => `<h2>Scores</h2><p class="mute">Green = you approved it. Amber = provisional.</p><div class="card tw"><table><thead><tr><th>Team</th><th>Total</th>${S.rounds.map(r => `<th>R${r.id}</th>`).join('')}<th>Name</th><th>Joke</th><th>Adj.</th></tr></thead><tbody>${S.order.map(id => { const t = T(id); return `<tr><td>${t.rank}. ${esc(t.name)}</td><td class="tot">${t.total}</td>${S.rounds.map(r => { const x = t.rounds[r.id]; return `<td class="${!x.has ? '' : x.approved ? 'ok' : 'p'}">${x.has ? x.score : '–'}</td>`; }).join('')}<td>2</td><td>${t.jokeStatus === 'pending' ? '?' : t.jokePoint}</td><td>${sgn(t.adjTotal)}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="row"><button class="btn" id="csv">Download results (CSV)</button></div>`,
+
+  finish: () => { const p = S.settings.published, live = p && JSON.stringify(p.board.map(b => [b.name, b.total, b.rank])) !== JSON.stringify(S.order.map(id => [T(id).name, T(id).total, T(id).rank]));
+    return `<h2>Finish the quiz</h2>
+    <div class="card"><h3>1. Tie-breaker</h3><p>Teams level on points are split by the closest guess to the correct number, whether too high or too low.</p><label for="tb">Correct value (Eiffel Tower, metres)</label><div class="row"><input id="tb" inputmode="decimal" value="${S.settings.tiebreak}" style="flex:1"><button class="btn" id="tbs" style="flex:none">Save</button></div>
+    ${S.teams.map(t => `<div class="a"><span>${esc(t.name)}: <b>${t.guess ?? (t.guessRaw ? esc(t.guessRaw) + ' (not a clear number)' : 'no guess')}</b></span><span>${t.diff === null ? '' : `${+t.diff.toFixed(2)} away`}</span></div>`).join('')}</div>
+    <div class="card"><h3>2. Final order</h3>${S.settings.overridden ? `<p><span class="pill warn">Set by you</span> ${esc(S.settings.note)}</p>` : ''}${S.order.map((id, i) => { const t = T(id); return `<div class="a"><span><b>${t.rank}. ${esc(t.name)}</b> ${t.total} points</span><span class="bt"><button data-up="${i}" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button data-dn="${i}" aria-label="Move down" ${i < S.order.length - 1 ? '' : 'disabled'}>↓</button></span></div>`; }).join('')}<p class="mute">Use the arrows only to settle a dispute. You will be asked for a reason.</p>${S.settings.overridden ? '<button class="btn alt" id="oc">Go back to the calculated order</button>' : ''}</div>
+    <div class="card"><h3>3. Publish the winner</h3>${S.blockers.length ? `<p><b>Still to do:</b></p><ul>${S.blockers.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '<p>Everything is approved. You are ready.</p>'}
+    ${p ? `<p><span class="pill open">Live since ${when(S.settings.publishedAt)}</span> Players can see the final leaderboard.</p>${live ? '<p><b style="color:var(--warn)">Scores have changed since you published.</b> Publish again to update.</p>' : ''}` : ''}
+    <div class="row"><button class="btn gold" id="pub" ${S.blockers.length ? 'disabled' : ''}>${p ? 'Publish again' : 'Publish final leaderboard'}</button>${p ? '<button class="btn alt" id="unp">Take it down</button>' : ''}</div></div>
+    <div class="card"><h3>Settings</h3><div class="row"><button class="btn alt" id="cpw">Change password</button><button class="btn alt" id="rst">Clear everything</button></div><p class="mute">Clear everything removes all teams, answers and scores, and closes every round. Use it after a practice run.</p></div>`; },
+};
+function setButtons() {
+  $$('[data-set]').forEach(b => b.onclick = () => { const r = +b.dataset.r, st = b.dataset.set;
+    if (st === 'closed') { const w = S.teams.filter(t => !t.rounds[r].submitted).length; if (w) return ask(`<h3>Close round ${r}?</h3><p>${w} team${w > 1 ? 's have' : ' has'} not pressed Submit. Whatever they have typed so far is saved and will be marked.</p>`, 'Close round', () => act('setRound', { round: r, status: st })); }
+    if (st === 'open' && R(r).status === 'closed') return ask(`<h3>Reopen round ${r}?</h3><p>Teams can change their answers again. The answers will be hidden and you will need to approve the scores again.</p>${R(r).revealed ? '<p><b>Careful: teams have already seen these answers.</b></p>' : ''}`, 'Reopen', () => act('setRound', { round: r, status: st }));
+    act('setRound', { round: r, status: st }, st === 'open' ? `Round ${r} is open` : `Round ${r} is closed`); });
+}
+const wire = {
+  rounds() {
+    $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(site); toast('Link copied'); } catch { toast('Press and hold the link to copy it'); } };
+    if ($('#sh')) $('#sh').onclick = () => navigator.share({ title: 'The Family Christmas Quiz', text: 'Join our family Christmas quiz!', url: site }).catch(() => {});
+    setButtons();
+    $$('[data-mk]').forEach(b => b.onclick = () => { mr = +b.dataset.mk; tab = 'marking'; draw(true); scrollTo(0, 0); });
+    $$('[data-rv]').forEach(b => b.onclick = () => { const r = +b.dataset.rv, on = !R(r).revealed; if (!on) return act('reveal', { round: r, on }); ask(`<h3>Reveal round ${r} answers?</h3><p>Every team will see the correct answers on their phones.</p>`, 'Reveal', () => act('reveal', { round: r, on }, 'Answers revealed'), 'gold'); });
+  },
+  music() { $$('[data-np]').forEach(a => a.addEventListener('click', () => { act('nowPlaying', { n: +a.dataset.np }); })); $('#np0').onclick = () => act('nowPlaying', { n: null }); },
+  marking() {
+    setButtons();
+    $$('[data-mr]').forEach(b => b.onclick = () => { mr = +b.dataset.mr; draw(true); });
+    if ($('#only')) $('#only').onchange = e => { only = e.target.checked; draw(true); };
+    if ($('#aa')) $('#aa').onclick = () => act('approve', { round: mr }, 'Scores approved');
+    $$('[data-ap]').forEach(b => b.onclick = () => act('approve', { round: mr, team: b.dataset.ap, on: b.dataset.on === '1' }));
+    $$('[data-m]').forEach(b => b.onclick = () => act('mark', { team: b.dataset.t, part: b.dataset.p, points: +b.dataset.m }));
+  },
+  teams() {
+    $$('[data-j]').forEach(b => b.onclick = () => act('judgeJoke', { team: b.dataset.t, status: b.dataset.j }));
+    $$('[data-ad]').forEach(b => b.onclick = () => { const t = T(b.dataset.ad); ask(`<h3>Adjust ${esc(t.name)}</h3><label for="ap">Points to add or take away</label><input id="ap" placeholder="e.g. 1 or -2" required><label for="ar">Reason (kept in the log)</label><input id="ar" maxlength="200" required>`, 'Save', async m => { const n = Number($('#ap', m).value.replace('−', '-')); if (!n) return 'Enter a number such as 1 or -2.'; return act('adjust', { team: t.id, points: n, reason: $('#ar', m).value }, 'Score adjusted'); }); });
+    $$('[data-del]').forEach(b => b.onclick = () => { const t = T(b.dataset.del); ask(`<h3>Remove ${esc(t.name)}?</h3><p>This deletes the team and all of its answers. It cannot be undone.</p>`, 'Remove team', () => act('deleteTeam', { team: t.id }, 'Team removed')); });
+  },
+  scores() { $('#csv').onclick = csv; },
+  finish() {
+    $('#tbs').onclick = () => { const n = Number($('#tb').value); if (!$('#tb').value.trim() || !isFinite(n)) return toast('Enter a number.'); $('#tb').blur(); act('tiebreak', { value: n }, 'Tie-breaker saved'); };
+    const mv = (i, d) => { const ids = [...S.order]; [ids[i], ids[i + d]] = [ids[i + d], ids[i]]; ask(`<h3>Change the final order?</h3><p>${ids.map((x, n) => `${n + 1}. ${esc(T(x).name)}`).join('<br>')}</p><label for="on">Reason</label><input id="on" maxlength="200" value="${esc(S.settings.note || '')}" required>`, 'Save order', m => act('order', { ids, note: $('#on', m).value }, 'Final order changed')); };
+    $$('[data-up]').forEach(b => b.onclick = () => mv(+b.dataset.up, -1)); $$('[data-dn]').forEach(b => b.onclick = () => mv(+b.dataset.dn, 1));
+    if ($('#oc')) $('#oc').onclick = () => act('order', { ids: null });
+    $('#pub').onclick = () => { const w = S.order.map(T).filter(t => t.rank === 1); ask(`<h3>Publish the final result?</h3><p>The winner${w.length > 1 ? 's are' : ' is'} <b>${esc(w.map(t => t.name).join(' and '))}</b> with ${w[0].total} points.</p>${w.length > 1 ? '<p><b>This is a tie, even after the tie-breaker.</b> Publish joint winners, or cancel and set the order yourself.</p>' : ''}<p>Every player's phone will show the leaderboard.</p>`, 'Yes, publish', () => act('publish', { confirm: true }, 'The winner is live!'), 'gold'); };
+    if ($('#unp')) $('#unp').onclick = () => act('unpublish', {}, 'Leaderboard taken down');
+    $('#rst').onclick = () => ask('<h3>Clear everything?</h3><p>This permanently deletes every team, answer and score. Download the CSV first if you want a record.</p><label for="rs">Type RESET to confirm</label><input id="rs" autocapitalize="characters" autocomplete="off">', 'Clear everything', m => $('#rs', m).value.trim() !== 'RESET' ? 'Type RESET in capitals.' : act('resetAll', { confirm: 'RESET' }, 'Ready for a fresh quiz'));
+    $('#cpw').onclick = () => ask('<h3>Change password</h3><label for="p1">Current password</label><input id="p1" type="password" autocomplete="current-password" required><label for="p2">New password (10 characters or more)</label><input id="p2" type="password" autocomplete="new-password" minlength="10" required>', 'Change it', m => act('changePassword', { current: $('#p1', m).value.trim(), next: $('#p2', m).value.trim() }, 'Password changed'));
+  },
+};
+function csv() {
+  const c = v => { let s = String(v ?? ''); if (typeof v !== 'number' && /^[=+\-@\t]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const rows = [['RESULTS'], ['Rank', 'Team', 'Players', ...K.rounds.map(r => `R${r.id} ${r.title}`), 'Team name bonus', 'Joke bonus', 'Adjustments', 'Total', 'Tie-break guess', 'Tie-break difference'],
+    ...S.order.map(id => { const t = T(id); return [t.rank, t.name, t.players, ...K.rounds.map(r => t.rounds[r.id].score), 2, t.jokePoint, t.adjTotal, t.total, t.guessRaw, t.diff ?? '']; }),
+    [], ['ANSWERS'], ['Team', 'Round', 'Question', 'Part', 'Correct answer', 'Team answer', 'Points', 'Marked by', 'Round approved'],
+    ...S.order.flatMap(id => { const t = T(id); return Object.values(K.parts).filter(p => t.rounds[p.r].has).map(p => { const x = t.rounds[p.r].parts[p.id]; return [t.name, p.r, K.rounds[p.r - 1].qs.find(q => q.id === p.q).q, p.label, p.a, x.v, x.points, x.status === 'review' ? 'awaiting decision' : x.status === 'manual' ? 'quizmaster' : 'automatic', t.rounds[p.r].approved ? 'yes' : 'no']; }); }),
+    [], ['ADJUSTMENTS'], ['Team', 'Points', 'Reason', 'Time'], ...S.teams.flatMap(t => t.adjustments.map(a => [t.name, a.points, a.reason, a.at]))];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'christmas-quiz-results.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+if (token) start();
+}
+</script>
+</body></html>
