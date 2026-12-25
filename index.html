@@ -178,7 +178,7 @@ function join(re) {
       await poll();
       if (!re && S?.team) modal(`<h2>You're in, ${esc(S.team.name)}!</h2><p>Your team is registered and has <b>2 bonus points</b> already.</p><p>Your team code is</p><p class="code">${esc(S.team.code)}</p><p class="mute">Use it with your team name to join from another phone, or to get back in if something goes wrong.</p><button class="btn wide" data-x>Let's play</button>`);
     } catch (x) { const el = $('.err'); if (el) el.textContent = x.message; b.disabled = false; }
-    busy = false;
+    busy = false; if (S?.team) foot();
   };
 }
 function modal(html) {
