@@ -82,7 +82,7 @@ td.tot{font-weight:800;font-size:19px}td.p{background:#fff1d6}td.ok{background:#
 .sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 12px}.sw input{width:24px;min-height:24px;height:24px}
 @media(max-width:560px){.tabs button{font-size:13px}.a{grid-template-columns:minmax(0,1fr) auto}}
 </style></head><body>
-<div id="app"><main style="max-width:460px"><div class="card" style="margin-top:12vh"><h2>Quizmaster</h2><p>Sign in to run the quiz. Players should use the main quiz link instead.</p>
+<div id="app"><main style="max-width:460px"><div class="card" style="margin-top:12vh"><h2>Quizmaster (Raymond)</h2><p>Sign in to run the quiz. Players should use the main quiz link instead.</p>
 <form id="login"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><p class="err" role="alert"></p><button class="btn wide">Sign in</button></form></div></main></div>
 <script>
 // Public address of the quiz server. No passwords or answers live in this repository.
@@ -136,7 +136,7 @@ $('#login').onsubmit = async e => {
 async function start() {
   try { [K, S] = await Promise.all([quizCall('hostKey', { token }), quizCall('hostState', { token })]); }
   catch (e) { if (e.status === 401) { token = null; ss.set(null); } else toast(e.message); return; }
-  $('#app').innerHTML = `<header><div class="in"><h1>Quizmaster</h1><button id="so">Sign out</button></div><div class="tabs">${[['rounds', 'Rounds'], ['music', 'Music'], ['marking', 'Marking'], ['teams', 'Teams'], ['scores', 'Scores'], ['finish', 'Finish']].map(([k, l]) => `<button data-t="${k}">${l}</button>`).join('')}</div></header><main id="m"></main>`;
+  $('#app').innerHTML = `<header><div class="in"><h1>Quizmaster (Raymond)</h1><button id="so">Sign out</button></div><div class="tabs">${[['rounds', 'Rounds'], ['music', 'Music'], ['marking', 'Marking'], ['teams', 'Teams'], ['scores', 'Scores'], ['finish', 'Finish']].map(([k, l]) => `<button data-t="${k}">${l}</button>`).join('')}</div></header><main id="m"></main>`;
   $('#so').onclick = async () => { try { await quizCall('logout', { token }); } catch {} out(); };
   $$('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(true); scrollTo(0, 0); });
   draw(true);
