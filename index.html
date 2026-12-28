@@ -32,9 +32,15 @@ input:focus,textarea:focus{border-color:var(--gold);outline:0}
 .lights .b{animation:tw 2.4s infinite alternate}.lights .b:nth-of-type(2n){animation-delay:1.2s}
 @keyframes tw{from{opacity:.55}to{opacity:1}}
 /* dingbats */
+
 .ding{background:#fff;border:2px solid var(--line);border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 clamp(28px,10vw,42px)/1.15 "Arial Black",Arial,sans-serif;letter-spacing:.02em;color:#1b1b1b;margin:10px 0 14px;overflow:hidden}
 .ding hr{width:62%;border:0;border-top:7px solid #1b1b1b;margin:8px 0}
 .ding.top{justify-content:flex-start;padding-top:6px}
+.ding.huge{font-size:clamp(100px,34vw,150px);line-height:1;letter-spacing:-.02em}
+.ding.corner{align-items:flex-end;justify-content:flex-end;padding:0 8px 4px 0;font-size:34px}
+.ding .dbox{border:7px solid #1b1b1b;padding:22px 20px}
+.ding.mono{font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:42px;line-height:1.08}.ding.mono span{white-space:pre}
+.ding.fit{font-size:clamp(22px,8vw,36px)}
 .ding.small{font-size:clamp(19px,6vw,27px);text-align:center;padding:0 18px;line-height:1.5}
 .ding .splitrow{display:flex;width:86%;justify-content:space-between}
 .ding.down{line-height:1.02;font-size:40px}
@@ -104,9 +110,13 @@ window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<':
 window.ding = a => {
   if (a.small) return `<div class="ding small">${esc(a.small)}</div>`;
   if (a.down) return `<div class="ding down">${[...a.down].map(c => `<span>${esc(c)}</span>`).join('')}</div>`;
+  if (a.big) return `<div class="ding huge">${esc(a.big)}</div>`;
+  if (a.corner) return `<div class="ding corner">${esc(a.corner)}</div>`;
+  if (a.box) return `<div class="ding"><span class="dbox">${esc(a.box)}</span></div>`;
+  if (a.mono) return `<div class="ding mono">${a.mono.map(r => `<span>${esc(r)}</span>`).join('')}</div>`;
   if (a.top) return `<div class="ding top">${esc(a.top)}</div>`;
   if (a.split) return `<div class="ding"><div class="splitrow">${a.split.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`;
-  return `<div class="ding"${a.color ? ` style="color:${esc(a.color)}"` : ''}>${a.rows.map(r => r === '-' ? '<hr>' : `<span>${esc(r)}</span>`).join('')}</div>`;
+  return `<div class="ding${a.fit ? ' fit' : ''}"${a.color ? ` style="color:${esc(a.color)}"` : ''}>${a.rows.map(r => r === '-' ? '<hr>' : `<span>${esc(r)}</span>`).join('')}</div>`;
 };
 </script><script>
 {
@@ -213,7 +223,7 @@ function main() {
   const v = $('#v');
   if (!sel) {
     v.innerHTML = `<div class="card"><h2 style="font-size:28px">Welcome to the quiz!</h2><p><b>Welcome to Raymond’s annual Family Christmas Quiz. It’s great to have you back!</b></p><p>This year we’ve ditched the pen and paper and moved with the times, so everything happens right here on your phone.</p><p>Most of all, have fun!</p><p>The quizmaster (Raymond) opens each round when everyone is ready. It will appear here by itself.</p>
-    <p><b>How it works</b></p><ul style="padding-left:20px;margin:0"><li>Tap or type your answers. They save as you go.</li><li>Press <b>Submit answers</b> when your team is happy.</li><li>You can change your mind until the round closes.</li><li>A wrong guess costs nothing, so always guess.</li><li><b>Watch for the hidden link.</b> One secret theme runs through every round. Name it at the end for a bonus point.</li><li>No searching online. Santa is watching.</li><li>And this year, Aston is still without a girlfriend.</li></ul></div>
+    <p><b>How it works</b></p><ul style="padding-left:20px;margin:0"><li>Tap or type your answers. They save as you go.</li><li>Press <b>Submit answers</b> when your team is happy.</li><li>You can change your mind until the round closes.</li><li>A wrong guess costs nothing, so always guess.</li><li><b>Watch for the hidden link.</b> One secret theme runs through every round. Name it at the end for a bonus point.</li><li>No searching online. Santa is watching.</li><li>And this year, Shaker is still without a holiday booked!</li></ul></div>
     <div class="card"><h3 style="font-size:23px">Win a bonus point</h3><p>Send the quizmaster a joke that makes them laugh.</p><button class="btn gold wide" id="j2">Tell a joke</button></div>
     <div class="card"><h3 style="font-size:23px">Tonight's rounds</h3>${S.rounds.map(r => `<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${r.id}.</b> ${esc(r.title)} <span class="mute">${r.max} points</span></div>`).join('')}</div>`;
     $('#j2').onclick = teamModal; return;

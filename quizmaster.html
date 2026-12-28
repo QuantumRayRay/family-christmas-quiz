@@ -31,9 +31,15 @@ input:focus,textarea:focus{border-color:var(--gold);outline:0}
 .lights .b{animation:tw 2.4s infinite alternate}.lights .b:nth-of-type(2n){animation-delay:1.2s}
 @keyframes tw{from{opacity:.55}to{opacity:1}}
 /* dingbats */
+
 .ding{background:#fff;border:2px solid var(--line);border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 clamp(28px,10vw,42px)/1.15 "Arial Black",Arial,sans-serif;letter-spacing:.02em;color:#1b1b1b;margin:10px 0 14px;overflow:hidden}
 .ding hr{width:62%;border:0;border-top:7px solid #1b1b1b;margin:8px 0}
 .ding.top{justify-content:flex-start;padding-top:6px}
+.ding.huge{font-size:clamp(100px,34vw,150px);line-height:1;letter-spacing:-.02em}
+.ding.corner{align-items:flex-end;justify-content:flex-end;padding:0 8px 4px 0;font-size:34px}
+.ding .dbox{border:7px solid #1b1b1b;padding:22px 20px}
+.ding.mono{font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:42px;line-height:1.08}.ding.mono span{white-space:pre}
+.ding.fit{font-size:clamp(22px,8vw,36px)}
 .ding.small{font-size:clamp(19px,6vw,27px);text-align:center;padding:0 18px;line-height:1.5}
 .ding .splitrow{display:flex;width:86%;justify-content:space-between}
 .ding.down{line-height:1.02;font-size:40px}
@@ -102,9 +108,13 @@ window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<':
 window.ding = a => {
   if (a.small) return `<div class="ding small">${esc(a.small)}</div>`;
   if (a.down) return `<div class="ding down">${[...a.down].map(c => `<span>${esc(c)}</span>`).join('')}</div>`;
+  if (a.big) return `<div class="ding huge">${esc(a.big)}</div>`;
+  if (a.corner) return `<div class="ding corner">${esc(a.corner)}</div>`;
+  if (a.box) return `<div class="ding"><span class="dbox">${esc(a.box)}</span></div>`;
+  if (a.mono) return `<div class="ding mono">${a.mono.map(r => `<span>${esc(r)}</span>`).join('')}</div>`;
   if (a.top) return `<div class="ding top">${esc(a.top)}</div>`;
   if (a.split) return `<div class="ding"><div class="splitrow">${a.split.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`;
-  return `<div class="ding"${a.color ? ` style="color:${esc(a.color)}"` : ''}>${a.rows.map(r => r === '-' ? '<hr>' : `<span>${esc(r)}</span>`).join('')}</div>`;
+  return `<div class="ding${a.fit ? ' fit' : ''}"${a.color ? ` style="color:${esc(a.color)}"` : ''}>${a.rows.map(r => r === '-' ? '<hr>' : `<span>${esc(r)}</span>`).join('')}</div>`;
 };
 </script><script>
 {
@@ -201,7 +211,7 @@ const views = {
 
   finish: () => { const p = S.settings.published, live = p && JSON.stringify(p.board.map(b => [b.name, b.total, b.rank])) !== JSON.stringify(S.order.map(id => [T(id).name, T(id).total, T(id).rank]));
     return `<h2>Finish the quiz</h2>
-    <div class="card"><h3>1. Tie-breaker</h3><p>Teams level on points are split by the closest guess to the correct number, whether too high or too low.</p><label for="tb">Correct value (Eiffel Tower, metres)</label><div class="row"><input id="tb" inputmode="decimal" value="${S.settings.tiebreak}" style="flex:1"><button class="btn" id="tbs" style="flex:none">Save</button></div>
+    <div class="card"><h3>1. Tie-breaker</h3><p>Teams level on points are split by the closest guess to the correct number, whether too high or too low.</p><label for="tb">Correct value: ${esc(K.rounds[7].qs.find(q => q.t === 'tie').q.replace('TIE-BREAKER: ', ''))}</label><div class="row"><input id="tb" inputmode="decimal" value="${S.settings.tiebreak}" style="flex:1"><button class="btn" id="tbs" style="flex:none">Save</button></div>
     ${S.teams.map(t => `<div class="a"><span>${esc(t.name)}: <b>${t.guess ?? (t.guessRaw ? esc(t.guessRaw) + ' (not a clear number)' : 'no guess')}</b></span><span>${t.diff === null ? '' : `${+t.diff.toFixed(2)} away`}</span></div>`).join('')}</div>
     <div class="card"><h3>2. Final order</h3>${S.settings.overridden ? `<p><span class="pill warn">Set by you</span> ${esc(S.settings.note)}</p>` : ''}${S.order.map((id, i) => { const t = T(id); return `<div class="a"><span><b>${t.rank}. ${esc(t.name)}</b> ${t.total} points</span><span class="bt"><button data-up="${i}" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button data-dn="${i}" aria-label="Move down" ${i < S.order.length - 1 ? '' : 'disabled'}>↓</button></span></div>`; }).join('')}<p class="mute">Use the arrows only to settle a dispute. You will be asked for a reason.</p>${S.settings.overridden ? '<button class="btn alt" id="oc">Go back to the calculated order</button>' : ''}</div>
     <div class="card"><h3>3. Publish the winner</h3>${S.blockers.length ? `<p><b>Still to do:</b></p><ul>${S.blockers.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '<p>Everything is approved. You are ready.</p>'}
